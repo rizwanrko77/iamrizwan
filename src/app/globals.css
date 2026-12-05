@@ -972,13 +972,6 @@ textarea.form__input {
   border-color: var(--accent);
 }
 
-.form-success__title {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.6rem;
-}
-
 .form-success p {
   margin: 0 0 0.85rem;
   color: var(--ink-soft);

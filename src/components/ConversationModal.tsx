@@ -26,10 +26,13 @@ export function ConversationProvider({ children }: { children: React.ReactNode }
   // After a successful send, the next opening gets a fresh, empty form
   const sentRef = useRef(false);
   const [formKey, setFormKey] = useState(0);
+  // Hides the form heading so the thank-you message stands on its own
+  const [sent, setSent] = useState(false);
 
   const open = useCallback((startAt: View = 'options') => {
     if (sentRef.current) {
       sentRef.current = false;
+      setSent(false);
       setFormKey((k) => k + 1);
     }
     setView(startAt);
@@ -112,7 +115,7 @@ export function ConversationProvider({ children }: { children: React.ReactNode }
             </>
           )}
 
-          {view === 'form' && (
+          {view === 'form' && !sent && (
             <>
               {back}
               <h2 id="modal-title" className="modal__title">Tell me what you&apos;re building.</h2>
@@ -122,7 +125,10 @@ export function ConversationProvider({ children }: { children: React.ReactNode }
 
           {/* Kept mounted on other screens so typed answers aren't lost */}
           <div hidden={view !== 'form'}>
-            <ContactForm key={formKey} onDone={close} onSent={() => (sentRef.current = true)} />
+            <ContactForm key={formKey} onDone={close} onSent={() => {
+                sentRef.current = true;
+                setSent(true);
+              }} />
           </div>
         </div>
       </dialog>

@@ -133,7 +133,7 @@ export default function ContactForm({ onDone, onSent }: { onDone: () => void; on
   if (status === 'success') {
     return (
       <div className="form-success" role="status">
-        <h3 className="form-success__title">Thanks, it&apos;s with me.</h3>
+        <h2 id="modal-title" className="modal__title">Thanks, it&apos;s with me.</h2>
         <p>
           I read every message myself and will reply by email. A copy of what you sent is on its way to your inbox.
           If you don&apos;t see it, please check your spam folder and mark it as &ldquo;Not spam&rdquo; so my reply
