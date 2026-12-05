@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import Sidebar from "@/components/Sidebar";
 import { ConversationProvider } from "@/components/ConversationModal";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 import "./globals.css";
 
 const serif = Instrument_Serif({
@@ -29,29 +30,43 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: "Rizwan - A working sales team in 90 days",
-    template: "%s - Rizwan",
-  },
-  description: site.description,
-  alternates: { canonical: "./" },
+  // Home page and fallback for any page without its own metadata
+  ...pageMetadata({
+    title: "Rizwan - A working sales team in 90 days",
+    description: site.description,
+    path: "/",
+  }),
+  applicationName: "Rizwan",
   authors: [{ name: site.name, url: site.url }],
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: site.url,
-    siteName: "Rizwan",
-    title: "Rizwan - A working sales team in 90 days",
-    description: site.description,
+  creator: site.name,
+  keywords: [
+    "Mohd Rizwan",
+    "Rizwan",
+    "sales team",
+    "build a sales team",
+    "founders",
+    "startup sales",
+    "sales playbook",
+    "B2B sales",
+    "go-to-market",
+    "RKO Services Private Limited",
+  ],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.png", type: "image/png", sizes: "64x64" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },
-  twitter: {
-    card: "summary",
-    title: "Rizwan - A working sales team in 90 days",
-    description: site.description,
-  },
+  formatDetection: { telephone: false, email: false, address: false },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#FAF8F3",
+  colorScheme: "light",
 };
 
 const jsonLd = {

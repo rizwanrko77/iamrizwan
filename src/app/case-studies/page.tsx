@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { StartConversationButton } from "@/components/ConversationModal";
 
-export const metadata: Metadata = {
-  title: "Case studies",
+export const metadata: Metadata = pageMetadata({
+  title: "Case studies - Rizwan",
   description: "Stories from the startups I build sales teams with. Coming soon.",
-  alternates: { canonical: "/case-studies" },
-};
+  path: "/case-studies",
+});
 
 export default function CaseStudies() {
   return (

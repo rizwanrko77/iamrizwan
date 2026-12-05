@@ -1,15 +1,15 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { StartConversationButton } from "@/components/ConversationModal";
 
 const description =
   "I build, train and launch a working sales team of 3–4 reps in 90 days, then hand you the strategy and playbook. Three startups at a time.";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMetadata({
+  title: "Services - Rizwan",
   description,
-  alternates: { canonical: "/services" },
-  openGraph: { title: "Services - Rizwan", description, url: "/services" },
-};
+  path: "/services",
+});
 
 const months = [
   {

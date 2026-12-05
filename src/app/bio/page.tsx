@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { StartConversationButton } from "@/components/ConversationModal";
 import { site } from "@/lib/site";
@@ -5,12 +6,12 @@ import { site } from "@/lib/site";
 const description =
   "I've built companies alone, placed 2,500+ people, scaled a startup to 32 and shut it down myself. This is the whole story.";
 
-export const metadata: Metadata = {
-  title: "Bio",
+export const metadata: Metadata = pageMetadata({
+  title: "Bio - Rizwan",
   description,
-  alternates: { canonical: "/bio" },
-  openGraph: { type: "profile", title: "Bio - Rizwan", description, url: "/bio" },
-};
+  path: "/bio",
+  type: "profile",
+});
 
 export default function Bio() {
   return (
