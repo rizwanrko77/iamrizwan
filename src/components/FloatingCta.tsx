@@ -84,6 +84,26 @@ export default function FloatingCta() {
   return (
     <div className="floating-cta" data-hidden={hidden} inert={hidden}>
       <StartConversationButton />
+      {pathname === '/' && <HomeArrow />}
     </div>
+  );
+}
+
+/*
+ * Home only: a loopy hand-drawn arrow that draws itself in after the
+ * headline and points at the button. Drawn for desktop (button above it,
+ * top right); CSS flips it upside down on phones, where the button sits
+ * below it at the bottom right.
+ */
+function HomeArrow() {
+  return (
+    <svg className="floating-cta__arrow" viewBox="0 0 120 90" aria-hidden="true">
+      <path
+        className="floating-cta__arrow-line"
+        pathLength={1}
+        d="M8 84C30 84 50 76 56 60C61 46 49 39 43 47C37 56 51 63 66 53C82 42 95 29 105 13"
+      />
+      <path className="floating-cta__arrow-head" pathLength={1} d="M93 15L105 13L104 25" />
+    </svg>
   );
 }

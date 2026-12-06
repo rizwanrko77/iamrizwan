@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StartConversationButton } from "@/components/ConversationModal";
 import SpotsOpen from "@/components/SpotsOpen";
-import ClientProof from "@/components/ClientProof";
 import BookCallLink from "@/components/BookCallLink";
 import FaqList from "@/components/FaqList";
 import { ClientQuote, SeeClientsButton } from "@/components/ClientsModal";
@@ -126,15 +125,17 @@ const quoted = clients.find((c) => c.status === "active" && c.quote && c.contact
 export default function Services() {
   return (
     <article className="page">
-      <h1 className="page-title">I build your sales team in 90 days. Then it&apos;s yours.</h1>
+      {/* The reader's problem first; the headline answers it */}
+      <p className="kicker">Built a good product, but selling it isn&apos;t working?</p>
+      {/* Broken by hand so "in 90 days" stays together on the second line */}
+      <h1 className="page-title" style={{ maxWidth: "none" }}>
+        I build your sales team <br />
+        in 90 days. Then it&apos;s yours.
+      </h1>
       <p className="lede">
-        For early-stage startups with a product but a small or unproven sales process.
-      </p>
-      <p className="lede" style={{ marginTop: "1rem" }}>
-        I hire and train your reps, align them on your goals, then hand you the team and the playbook.
+        You keep building the product. I put the right reps and process in place.
       </p>
       <SpotsOpen />
-      <ClientProof />
       <p className="book-call">
         <BookCallLink />
       </p>

@@ -383,6 +383,16 @@ button.text-link {
   color: var(--accent-ink);
 }
 
+/* A lead-in line above a page title (e.g. the reader's problem, which the
+   title then answers): smaller and quieter than the title */
+.kicker {
+  margin: 0 0 0.85rem;
+  max-width: var(--measure);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
 .page-title {
   margin: 0;
   max-width: 20ch;
@@ -394,6 +404,7 @@ button.text-link {
 
 .lede {
   margin: 1.75rem 0 0;
+  text-wrap: pretty; /* no lone word on the last line */
   max-width: var(--measure);
   font-size: 1.2rem;
   line-height: 1.6;
@@ -497,24 +508,6 @@ button.text-link {
   font-size: clamp(2.75rem, 6vw, 5.5rem);
 }
 
-/* Equal gaps: headline → rule → button */
-.home .rule {
-  width: 64px;
-  margin: 2.25rem 0;
-}
-
-.home .actions {
-  margin-top: 0;
-}
-
-/* One line under the rule saying what Rizwan does */
-.home__intro {
-  margin: -0.5rem 0 2rem;
-  max-width: 34rem;
-  font-size: 1.15rem;
-  color: var(--ink-soft);
-}
-
 /* ── Spots open ("2 of 3 spots open") ────────── */
 
 .spots {
@@ -546,13 +539,16 @@ button.text-link {
   box-shadow: none;
 }
 
-/* The count, as a link to the clients pop-up */
+/* The count stays grey (only the dot is accent), so the call-to-action
+   below is the one orange line in this block */
+
+/* "See clients": opens the clients pop-up; grey until hovered */
 .spots__link {
   padding: 0 0 1px;
   border: 0;
-  border-bottom: 1px solid rgba(178, 58, 22, 0.35);
+  border-bottom: 1px solid var(--line-strong);
   background: none;
-  color: var(--accent-ink);
+  color: var(--ink-soft);
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
@@ -561,8 +557,8 @@ button.text-link {
 }
 
 .spots__link:hover {
-  color: var(--accent-deep);
-  border-color: var(--accent-deep);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 
 /* ── Clients pop-up ──────────────────────────── */
@@ -835,6 +831,50 @@ button.text-link {
 
 .floating-cta .button {
   box-shadow: 0 6px 20px rgba(20, 20, 19, 0.14);
+}
+
+/* Home only: hand-drawn arrow curling up to the button's lower-left corner
+   (flipped to curl down to it on phones). Draws itself in after the
+   headline; fades with the button when it steps aside. */
+.floating-cta__arrow {
+  position: absolute;
+  top: 100%;
+  right: 100%;
+  width: 110px;
+  margin: -6px -30px 0 0;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--ink-soft); /* pen ink, so the orange stays on the button */
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.floating-cta__arrow path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.floating-cta__arrow-line {
+  animation: arrow-draw 1s var(--ease) 1.4s forwards;
+}
+
+.floating-cta__arrow-head {
+  animation: arrow-draw 0.3s var(--ease) 2.3s forwards;
+}
+
+@keyframes arrow-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-cta__arrow path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
 }
 
 /* Steps aside while the page's own button is on screen */
@@ -1389,14 +1429,10 @@ textarea.form__input {
 }
 
 /* Home: a short staggered entrance instead of the whole-page fade.
-   Label → headline line 1 → line 2 → "real." → red rule → button. */
+   Headline line 1 → line 2 → "real." → link. */
 
 .page.home {
   animation: none;
-}
-
-.home .label {
-  animation: fade-in 0.6s var(--ease) 0.1s both;
 }
 
 .home__line {
@@ -1417,18 +1453,45 @@ textarea.form__input {
   animation: accent-in 0.7s var(--ease) 0.85s both;
 }
 
-.home .rule {
-  transform-origin: left center;
-  animation: draw-in 0.6s var(--ease) 1.1s both;
-}
-
-.home__intro {
-  animation: rise-in 0.6s var(--ease) 1.25s both;
-}
-
 .home .actions {
-  animation: rise-in 0.6s var(--ease) 1.4s both;
+  animation: rise-in 0.6s var(--ease) 1.1s both;
 }
+
+/* Highlighter stroke over the whole of "being", swiped in left to right
+   just before "real." turns red. Kept light so "real." stays the strong
+   accent. */
+.home__mark {
+  position: relative;
+  isolation: isolate;
+}
+
+.home__mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.1em;
+  right: -0.12em;
+  top: 0.36em;
+  bottom: 0.06em;
+  /* Drawn like a real marker: an even wash with slanted chisel-tip ends,
+     ink pooling slightly darker along the top and bottom, faint streaks,
+     and edges roughened by a noise filter so they look hand-made */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-20%25' width='110%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .35' numOctaves='2' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='6'/%3E%3C/filter%3E%3Cg filter='url(%23r)' fill='none' stroke='%23e5532d'%3E%3Cpath d='M9 7L195 5L192 55L4 55Z' fill='%23e5532d' fill-opacity='.17' stroke='none'/%3E%3Cpath d='M10 8C70 6 130 7 194 6' stroke-width='3' stroke-opacity='.08'/%3E%3Cpath d='M5 54C70 55 130 53 191 54' stroke-width='3' stroke-opacity='.08'/%3E%3Cpath d='M12 19C80 17 140 19 190 17M8 33C70 31 140 32 193 30M10 45C80 44 140 45 190 43' stroke-width='2' stroke-opacity='.045'/%3E%3C/g%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  transform: rotate(-2.2deg);
+  animation: mark-swipe 0.6s cubic-bezier(0.55, 0, 0.3, 1) 0.7s both;
+}
+
+@keyframes mark-swipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 
 .button__arrow {
   display: inline-block;
@@ -1782,8 +1845,12 @@ textarea.form__input {
     padding: calc(var(--header-h, 210px) + 3rem) 1.5rem 5rem;
   }
 
+  /* Centred in the screen space under the header, as on desktop, instead of
+     sitting right under it with empty space below. Exactly fills that space,
+     so the page doesn't scroll. */
   .home {
-    min-height: auto;
+    min-height: calc(100vh - var(--header-h, 210px) - 8rem);
+    min-height: calc(100dvh - var(--header-h, 210px) - 8rem);
     padding-top: 0;
   }
 
@@ -1795,6 +1862,16 @@ textarea.form__input {
 
   .floating-cta[data-hidden="true"] {
     transform: translateY(8px);
+  }
+
+  /* Button at the bottom: arrow sits above it, flipped to curl down */
+  .floating-cta__arrow {
+    top: auto;
+    bottom: 100%;
+    width: 150px;
+    margin: 0 -34px -4px 0;
+    transform: scaleY(-1);
+    stroke-width: 1.85; /* drawn larger here, so a thinner value matches desktop */
   }
 
   .price {
@@ -1826,41 +1903,6 @@ textarea.form__input {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* ── Client proof ("Now building the sales team at …") ── */
-
-.client-proof {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-  margin: 0.9rem 0 0;
-  font-size: 0.925rem;
-  color: var(--ink-muted);
-}
-
-.client-proof__name {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.2rem 0.6rem 0.2rem 0.25rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--paper-raised);
-  color: var(--ink);
-  font: 600 0.9rem/1.2 var(--font-sans);
-  cursor: pointer;
-  transition: border-color 0.2s;
-}
-
-.client-proof__name:hover {
-  border-color: var(--ink);
-}
-
-.client-proof__logo {
-  display: block;
-  border-radius: 50%;
 }
 
 /* A text link that starts a conversation: accent, so it reads as the next step */
