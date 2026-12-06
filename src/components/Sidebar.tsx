@@ -142,7 +142,12 @@ export default function Sidebar() {
       frame = 0;
       if (!geo) return;
       const range = Math.max(1, geo.full - geo.compact);
-      const t = Math.min(1, Math.max(0, window.scrollY / range));
+      // On a short page (the home page on a phone) the bottom can come before
+      // the header has finished shrinking: morph over whatever scroll the page
+      // has, so reaching the bottom always means the compact header
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      const span = room > 0 ? Math.min(range, room) : range;
+      const t = Math.min(1, Math.max(0, window.scrollY / span));
       aside.style.height = `${geo.full - t * range}px`;
       geo.shifts.forEach(({ el, dx, dy }) => {
         el.style.transform = t ? `translate(${(dx * t).toFixed(2)}px, ${(dy * t).toFixed(2)}px)` : '';
