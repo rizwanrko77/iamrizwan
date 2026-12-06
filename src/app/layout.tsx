@@ -35,8 +35,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   // Home page and fallback for any page without its own metadata
   ...pageMetadata({
-    title: "Rizwan - Your sales team in 90 days",
-    description: site.description,
+    title: "Mohd Rizwan - I build sales teams for startups",
+    description:
+      "I'm Mohd Rizwan, a founder from Dehradun, India. I like being near people building something real, and I build sales teams for startups whose selling isn't working.",
     path: "/",
   }),
   applicationName: "Rizwan",
@@ -72,9 +73,12 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+// Who Rizwan is, for search engines and AI answer engines. Other pages
+// (Services, Bio) point to this by its @id instead of repeating it.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": site.personId,
   name: site.name,
   alternateName: site.shortName,
   url: site.url,
@@ -82,6 +86,18 @@ const jsonLd = {
   jobTitle: "Founder",
   description: site.description,
   worksFor: { "@type": "Organization", name: site.company.name, url: site.company.url },
+  homeLocation: {
+    "@type": "Place",
+    address: { "@type": "PostalAddress", addressLocality: "Dehradun", addressCountry: "IN" },
+  },
+  knowsAbout: [
+    "Building sales teams",
+    "Startup sales",
+    "B2B sales",
+    "Sales hiring and training",
+    "Sales playbooks",
+    "Recruitment",
+  ],
   sameAs: [site.linkedin],
 };
 

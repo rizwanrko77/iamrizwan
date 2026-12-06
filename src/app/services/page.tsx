@@ -7,6 +7,7 @@ import BookCallLink from "@/components/BookCallLink";
 import FaqList from "@/components/FaqList";
 import { ClientQuote, SeeClientsButton } from "@/components/ClientsModal";
 import { clients } from "@/lib/clients";
+import { site } from "@/lib/site";
 
 /*
  * Kept short on purpose: each section answers one question in a line or two.
@@ -100,6 +101,41 @@ const faqs = [
     a: "We'll talk about it then, based on where the team is and what you need.",
   },
 ];
+
+// The offer and its price, so search and AI answer engines can describe it
+// accurately. Keep in step with the Pricing box below.
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Sales team build-out in 90 days",
+  serviceType: "Sales team building",
+  description,
+  url: `${site.url}/services`,
+  provider: { "@id": site.personId },
+  areaServed: "Worldwide",
+  audience: {
+    "@type": "BusinessAudience",
+    audienceType: "Early-stage startups with a good product whose selling isn't working",
+  },
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Full 90 days",
+      price: "3000",
+      priceCurrency: "USD",
+    },
+    {
+      "@type": "Offer",
+      name: "Monthly, for three months",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: "1000",
+        priceCurrency: "USD",
+        unitText: "month",
+      },
+    },
+  ],
+};
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -206,6 +242,7 @@ export default function Services() {
         </p>
       </section>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
     </article>
   );

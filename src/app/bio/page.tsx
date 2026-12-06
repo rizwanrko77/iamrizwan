@@ -13,9 +13,20 @@ export const metadata: Metadata = pageMetadata({
   type: "profile",
 });
 
+// Marks this page as Rizwan's profile, pointing to the Person defined in the layout
+const profileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: `${site.url}/bio`,
+  name: "Bio - Rizwan",
+  description,
+  mainEntity: { "@id": site.personId },
+};
+
 export default function Bio() {
   return (
     <article className="page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }} />
       <header className="bio-header">
         <div>
           <p className="bio-sub" style={{ margin: "0 0 0.5rem", fontStyle: "normal" }}>I&apos;m</p>

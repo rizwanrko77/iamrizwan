@@ -3,11 +3,16 @@ import type { Metadata } from "next";
 import { StartConversationButton } from "@/components/ConversationModal";
 import { SeeClientsButton } from "@/components/ClientsModal";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Case studies - Rizwan",
-  description: "Stories from the startups I build sales teams with. Coming soon.",
-  path: "/case-studies",
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Case studies - Rizwan",
+    description: "Stories from the startups I build sales teams with. Coming soon.",
+    path: "/case-studies",
+  }),
+  // Kept out of search results while it's a placeholder. Remove this (and add
+  // the page back to sitemap.ts) once the first case study is published.
+  robots: { index: false, follow: true },
+};
 
 export default function CaseStudies() {
   return (

@@ -29,6 +29,7 @@ export function getEmailLinks(email = getEmail(), subject = EMAIL_SUBJECT, body 
 
 export const site = {
   url: "https://iamrizwan.com",
+  personId: "https://iamrizwan.com/#person", // structured-data id other pages point to
   name: "Mohd Rizwan",
   shortName: "Rizwan",
   role: "Founder, RKO Services Private Limited",
