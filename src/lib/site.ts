@@ -1,3 +1,5 @@
+import { activeClients } from "./clients";
+
 /*
  * The email address is stored in pieces and only joined in the browser
  * (see useEmail), so it never appears whole in the page HTML or the code.
@@ -14,15 +16,14 @@ export function getEmail() {
 }
 
 /*
- * Ways to start an email. mailto: only works when the visitor has a default
+ * Ways to start an email (to me by default). mailto: only works when the visitor has a default
  * mail app set up, so Gmail and Outlook web compose links are offered too.
  */
-export function getEmailLinks() {
-  const email = getEmail();
+export function getEmailLinks(email = getEmail(), subject = EMAIL_SUBJECT, body = EMAIL_BODY) {
   return {
-    mailApp: `mailto:${email}?subject=${enc(EMAIL_SUBJECT)}&body=${enc(EMAIL_BODY)}`,
-    gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(email)}&su=${enc(EMAIL_SUBJECT)}&body=${enc(EMAIL_BODY)}`,
-    outlook: `https://outlook.office.com/mail/deeplink/compose?to=${enc(email)}&subject=${enc(EMAIL_SUBJECT)}&body=${enc(EMAIL_BODY)}`,
+    mailApp: `mailto:${email}?subject=${enc(subject)}&body=${enc(body)}`,
+    gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(email)}&su=${enc(subject)}&body=${enc(body)}`,
+    outlook: `https://outlook.office.com/mail/deeplink/compose?to=${enc(email)}&subject=${enc(subject)}&body=${enc(body)}`,
   };
 }
 
@@ -37,12 +38,17 @@ export const site = {
   calLink: "iamrizwan/introduction", // event opened in the booking pop-up
   company: { name: "RKO Services Private Limited", url: "https://rkospl.com" },
   description:
-    "I build, train and launch a working sales team for founders in 90 days, then hand over the whole engine. Three startups at a time.",
+    "I hire, train and align a sales team for early-stage startups in 90 days, then hand over the team and the playbook. Three startups at a time.",
 };
 
+/*
+ * Client spots. `taken` counts the active clients in lib/clients.ts, so
+ * adding a client there updates every "spots open" line on the site.
+ */
+export const spots = { total: 3, taken: activeClients.length };
+
 export const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
   { href: "/bio", label: "Bio" },
+  { href: "/services", label: "Services" },
   { href: "/case-studies", label: "Case studies" },
 ] as const;

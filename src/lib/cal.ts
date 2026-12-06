@@ -6,6 +6,7 @@
  */
 
 import { site } from './site';
+import { track } from './analytics';
 
 const CAL_ORIGIN = 'https://app.cal.com';
 const EMBED_SRC = 'https://app.cal.com/embed/embed.js';
@@ -114,6 +115,7 @@ function prefillConfig(prefill: BookingPrefill = {}) {
 
 /** Open the booking pop-up, optionally prefilled with the contact form answers. */
 export function openBooking(prefill?: BookingPrefill) {
+  track('booking_open');
   try {
     initCal();
     window.Cal!.ns[NAMESPACE]('modal', {

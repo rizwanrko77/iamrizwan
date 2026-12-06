@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { getEmail, getEmailLinks } from './site';
+import { getEmail } from './site';
 
 /*
  * The email address only exists after the page loads in a real browser.
@@ -10,7 +10,7 @@ import { getEmail, getEmailLinks } from './site';
 
 const subscribe = () => () => {};
 
-function useIsBrowser() {
+export function useIsBrowser() {
   return useSyncExternalStore(
     subscribe,
     () => true, // in the browser
@@ -22,6 +22,3 @@ export function useEmail() {
   return useIsBrowser() ? getEmail() : null;
 }
 
-export function useEmailLinks() {
-  return useIsBrowser() ? getEmailLinks() : null;
-}

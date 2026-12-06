@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { StartConversationButton } from "@/components/ConversationModal";
+import { SeeClientsButton } from "@/components/ClientsModal";
 
 export const metadata: Metadata = pageMetadata({
   title: "Case studies - Rizwan",
@@ -18,6 +19,7 @@ export default function CaseStudies() {
       </p>
       <div className="actions">
         <StartConversationButton />
+        <SeeClientsButton>See current clients →</SeeClientsButton>
       </div>
     </div>
   );

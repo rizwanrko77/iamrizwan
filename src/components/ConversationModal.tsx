@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useRef, useState } from 'react';
 import { useEmail } from '@/lib/useEmail';
 import { openBooking } from '@/lib/cal';
+import { track } from '@/lib/analytics';
 import ContactForm from './ContactForm';
 import EmailOptions from './EmailOptions';
 import { CalendarIcon, CloseIcon, FormIcon, MailIcon } from './Icons';
@@ -30,6 +31,7 @@ export function ConversationProvider({ children }: { children: React.ReactNode }
   const [sent, setSent] = useState(false);
 
   const open = useCallback((startAt: View = 'options') => {
+    track('conversation_open', { start: startAt });
     if (sentRef.current) {
       sentRef.current = false;
       setSent(false);
@@ -95,7 +97,7 @@ export function ConversationProvider({ children }: { children: React.ReactNode }
                 <button type="button" className="modal__option" onClick={() => setView('form')}>
                   <FormIcon size={20} />
                   <span>
-                    <strong>Fill the contact form</strong>
+                    <strong>Contact form</strong>
                     <span className="modal__option-meta">Tell me about your product and I&apos;ll reply by email</span>
                   </span>
                   <span aria-hidden="true" className="modal__arrow">→</span>
@@ -126,6 +128,7 @@ export function ConversationProvider({ children }: { children: React.ReactNode }
           {/* Kept mounted on other screens so typed answers aren't lost */}
           <div hidden={view !== 'form'}>
             <ContactForm key={formKey} onDone={close} onSent={() => {
+                track('contact_form_sent');
                 sentRef.current = true;
                 setSent(true);
               }} />
@@ -138,7 +141,7 @@ export function ConversationProvider({ children }: { children: React.ReactNode }
 
 export function StartConversationButton({
   className = 'button',
-  children = 'Start a conversation',
+  children = 'Start conversation',
 }: {
   className?: string;
   children?: React.ReactNode;

@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import Sidebar from "@/components/Sidebar";
+import FloatingCta from "@/components/FloatingCta";
 import { ConversationProvider } from "@/components/ConversationModal";
+import { ClientsProvider } from "@/components/ClientsModal";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import "./globals.css";
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   // Home page and fallback for any page without its own metadata
   ...pageMetadata({
-    title: "Rizwan - A working sales team in 90 days",
+    title: "Rizwan - Your sales team in 90 days",
     description: site.description,
     path: "/",
   }),
@@ -88,12 +90,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
         <a href="#content" className="skip-link">Skip to content</a>
         <ConversationProvider>
-          <div className="shell">
-            <Sidebar />
-            <main id="content" className="content">
-              {children}
-            </main>
-          </div>
+          <ClientsProvider>
+            <div className="shell">
+              <Sidebar />
+              <main id="content" className="content">
+                {children}
+              </main>
+            </div>
+            <FloatingCta />
+          </ClientsProvider>
         </ConversationProvider>
         <script
           type="application/ld+json"

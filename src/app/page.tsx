@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { StartConversationButton } from "@/components/ConversationModal";
+import SpotsOpen from "@/components/SpotsOpen";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -7,23 +8,25 @@ export default function Home() {
     <div className="page home">
       <p className="label">Rizwan · {site.location}</p>
       <h1 className="display">
-        I like being near people building something <em>real.</em>
+        <span className="home__line">I like being near people</span>{" "}
+        <span className="home__line">
+          building something <em>real.</em>
+        </span>
       </h1>
       <hr className="rule" />
-      <div className="home__body">
-        <p>These days that means one thing: helping founders who have a product build the sales team to sell it.</p>
-        <p>
-          In 90 days I set up your sales strategy, hire and train your reps, and run live deals with them. Then I
-          hand the whole engine over to you, so it keeps running without me.
-        </p>
-        <p>I work with three startups at a time.</p>
-      </div>
+      <p className="home__intro">I build sales teams for early-stage startups in 90 days, then hand them over.</p>
       <div className="actions">
-        <StartConversationButton />
+        <StartConversationButton>
+          Start conversation
+          <span className="button__arrow" aria-hidden="true">
+            →
+          </span>
+        </StartConversationButton>
         <Link href="/services" className="text-link">
-          See how it works →
+          How I help startups →
         </Link>
       </div>
+      <SpotsOpen className="home__spots" />
     </div>
   );
 }

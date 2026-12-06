@@ -90,7 +90,7 @@ export default function Bio() {
         </p>
         <p>
           I kept RKOSPL alive, with{" "}
-          <a href="https://malpaniassociates.com" target="_blank" rel="noopener noreferrer">Naman Malpani</a> helping
+          <a href="https://malpaniassociates.com" target="_blank" rel="noopener noreferrer">Naman Malpani</a>  helping
           me hold it together. My first company wasn&apos;t going to end as a complete failure.
         </p>
       </section>
@@ -101,13 +101,13 @@ export default function Bio() {
         <ul className="bullets">
           <li>
             <strong>Tharom</strong>
-            <span className="project-tag">Under development</span>
+            <span className="project-tag"></span>
             <br />
             AI for organisations that have their own knowledge, keeping experts in the loop as people learn from it.
           </li>
           <li>
             <strong>Xapproach</strong>
-            <span className="project-tag">Built, not launched</span>
+            <span className="project-tag"></span>
             <br />
             Online lessons where learners pay per minute watched, built for the Indian market.
           </li>

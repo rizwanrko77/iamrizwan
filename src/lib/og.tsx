@@ -43,7 +43,7 @@ async function portrait() {
 }
 
 export const shareSize = { width: 1200, height: 630 };
-export const shareAlt = 'Rizwan: a working sales team in 90 days. Then it’s yours.';
+export const shareAlt = 'Rizwan: your sales team in 90 days. Then it’s yours.';
 
 /** The 1200×630 share card shown when a link to the site is posted. */
 export async function ShareCard() {
@@ -114,7 +114,7 @@ export async function ShareCard() {
             letterSpacing: -0.5,
           }}
         >
-          <div style={{ display: 'flex' }}>A working sales team</div>
+          <div style={{ display: 'flex' }}>Your sales team</div>
           <div style={{ display: 'flex' }}>in 90 days.</div>
           <div style={{ display: 'flex', fontStyle: 'italic', color: colors.accentInk }}>Then it’s yours.</div>
         </div>

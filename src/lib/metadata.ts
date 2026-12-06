@@ -12,7 +12,7 @@ export const shareImage = {
   url: '/og.png',
   width: 1200,
   height: 630,
-  alt: 'Rizwan: a working sales team in 90 days. Then it’s yours.',
+  alt: 'Rizwan: your sales team in 90 days. Then it’s yours.',
   type: 'image/png',
 };
 
