@@ -85,7 +85,7 @@ export function ClientsProvider({ children }: { children: React.ReactNode }) {
                 {active === 1 ? 'Working with 1 startup right now.' : `Working with ${active} startups right now.`}
               </h2>
               <p className="modal__text">
-                {`${active} of ${spots.total} spots taken. Pick a client to see what I’m doing for them, or ask their founder how it’s going.`}
+                {`I take on at most ${spots.total} startups at a time, and ${active} of those spots are taken. Pick a client to see what I’m doing for them, or ask their founder how it’s going.`}
               </p>
 
               <div className="clients__filters" role="group" aria-label="Show clients">

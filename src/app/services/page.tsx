@@ -15,7 +15,7 @@ import { clients } from "@/lib/clients";
  */
 
 const description =
-  "I hire, train and align a sales team for early-stage startups in 90 days, then hand over the team and the playbook. Three startups at a time.";
+  "Built a good product, but selling it isn't working? I build your sales team in 90 days, then hand it over with the playbook. Three startups at a time.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services - Rizwan",
@@ -43,65 +43,57 @@ const months = [
 
 /*
  * Grouped the way founders' questions come up: what you get, your part,
- * money, the reps, then fit and what happens after.
+ * the reps, then fit and what happens after. Price and stopping early are
+ * in the Pricing box, so they aren't repeated here.
  */
 const faqs = [
   // What you get
   {
     q: "What do you promise?",
-    a: "A functional sales engine, built to drive revenue: a team hired from scratch, aligned with your company's goals, and a playbook to run it without me. I keep its costs lean so the team is built to be profitable, not loss-making. What it sells also depends on your product and market, so I don't promise a revenue figure.",
-  },
-  {
-    q: "What's in the playbook?",
-    a: "Everything it takes to build and run the team: where to find reps, how to interview them, what to offer, how to train them week by week, which tools to use or build, and how to hand over ownership.",
+    a: "A working sales team, aligned with your goals, and a playbook to scale it as you grow.",
   },
   {
     q: "Is it reps, AI, or both?",
-    a: "Usually it's reps who use AI tools to work faster. If your product doesn't need people to sell it, AI can do the job on its own. We decide together after the discovery call.",
+    a: "Usually reps using AI tools. If your product doesn't need people to sell it, AI alone. We decide after the discovery call.",
   },
   {
-    q: "I already have a salesperson or two. Do you train them?",
-    a: "No. I build the team from scratch, using my own strategy.",
+    q: "I already have salespeople. What happens to them?",
+    a: "Nothing changes for them. I build a new team from scratch, with its own strategy and process. I don't touch or fix your current team.",
   },
   // Your part
   {
     q: "What do you need from me?",
-    a: "Three things: a goal for the team, a budget for reps and tools, and one person, you or a manager, who is part of everything I do. Day to day, I run it; that person discusses things with me, approves decisions and teaches the reps your product, and I hand the team over to them at the end.",
+    a: "A goal for the team, a budget for reps and tools, and one person (you or a manager) who approves decisions, teaches the reps your product and takes over the team at the end.",
   },
   {
     q: "What budget do I need, apart from your fee?",
-    a: "It depends on your goals. I build lean, so I can work with a small budget or a large one. Most build-ups come in under $10,000, covering the reps and the tools, depending on who we hire and which tools we choose. Reps are on your payroll and tools are in your name, so everything stays with you after the 90 days.",
-  },
-  // Money
-  {
-    q: "Can I stop early?",
-    a: "Yes, at any point, with 7 days' notice. The first month is billed in full, since it covers the strategy and hiring. After that, billing stops pro rata, so you only pay for the days I worked. Reps join as interns or on probation during the 90 days, so they only need the notice promised in their offer.",
+    a: "It depends on your goals and the approach we choose.",
   },
   // The reps
   {
     q: "Who finds the reps, and where are they based?",
-    a: "Wherever suits your business and budget: local to you, or remote from elsewhere. I work both ways. I find and interview the candidates, and you make the final call on who joins.",
+    a: "I find and interview them; you make the final call. They can be local or remote, whichever suits your budget.",
   },
   {
     q: "What if a rep quits?",
-    a: "I find a replacement.",
+    a: "We find a replacement.",
   },
   // Fit, and after
   {
-    q: "Is my product ready for this?",
-    a: "If it's live or ready to launch, yes. If you're still building it, it's probably too early, and I'll tell you so on the call.",
+    q: "Is my startup ready for this?",
+    a: "If you already have customers, yes. If you haven't started selling yet, it's too early.",
   },
   {
     q: "Do you work with founders outside India?",
-    a: "Yes. I'm based in Dehradun, India, and work remotely with founders anywhere. Time zones aren't a problem.",
+    a: "Yes. I'm based in Dehradun (India) and work remotely with founders anywhere.",
   },
   {
-    q: "Why only three startups at a time?",
-    a: "Because I'm hands-on in every one. More than three and I'd stop being useful.",
+    q: "How many startups do you work with at once?",
+    a: "Three at most. I'm hands-on in every one, and with more I'd stop being useful.",
   },
   {
     q: "Why 90 days?",
-    a: "It's long enough to hire the team, test it on real prospects and get it running on its own, and short enough that you don't come to depend on me. Nothing renews automatically.",
+    a: "Long enough to hire, test and run the team; short enough that you don't come to depend on me. Nothing renews automatically.",
   },
   {
     q: "What if I need help after the 90 days?",
@@ -159,7 +151,7 @@ export default function Services() {
         <h2 id="get" className="section__title">What you get</h2>
         <ul className="bullets">
           <li><strong>A trained team</strong> of usually 3–4 reps using AI tools, all working towards your goals.</li>
-          <li><strong>A repeatable process</strong>, so you can follow the same steps to scale as you grow.</li>
+          <li><strong>A repeatable process</strong> your team can run without me.</li>
           <li><strong>The playbook</strong> for hiring, training and running the team, written down.</li>
         </ul>
       </section>
@@ -187,9 +179,8 @@ export default function Services() {
           </p>
           <p className="price__note">Or $1,000 a month.</p>
           <ul className="price__details">
-            <li>You pay the reps and tools directly, and I keep them lean.</li>
-            <li>You see my strategy for free before you pay anything.</li>
-            <li>Stop anytime with 7 days' notice. After the first month, billing stops pro rata.</li>
+            <li>You pay the reps and tools directly, so they stay with you.</li>
+            <li>Stop anytime with 7 days&apos; notice. The first month is billed in full; after that, billing is pro rata up to your end date.</li>
           </ul>
         </div>
       </section>

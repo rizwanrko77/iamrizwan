@@ -38,7 +38,7 @@ export const site = {
   calLink: "iamrizwan/introduction", // event opened in the booking pop-up
   company: { name: "RKO Services Private Limited", url: "https://rkospl.com" },
   description:
-    "I hire, train and align a sales team for early-stage startups in 90 days, then hand over the team and the playbook. Three startups at a time.",
+    "For founders with a good product whose sales isn't working: I build your sales team in 90 days, then hand it over with the playbook. Three startups at a time.",
 };
 
 /*
