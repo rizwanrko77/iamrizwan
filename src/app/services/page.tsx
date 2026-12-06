@@ -71,7 +71,7 @@ const faqs = [
   },
   {
     q: "What budget do I need, apart from your fee?",
-    a: "It depends on your goals. I build lean, so I can work with a small budget or a large one. Most build-ups come in under $10,000, covering the reps and the tools, depending on who we hire and which tools we choose. Keeping it lean helps the team pay for itself sooner. You pay the reps and tools directly: reps are on your payroll and tools are in your name, so everything stays with you after the 90 days.",
+    a: "It depends on your goals. I build lean, so I can work with a small budget or a large one. Most build-ups come in under $10,000, covering the reps and the tools, depending on who we hire and which tools we choose. Reps are on your payroll and tools are in your name, so everything stays with you after the 90 days.",
   },
   // Money
   {
