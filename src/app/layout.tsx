@@ -3,6 +3,7 @@ import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import Sidebar from "@/components/Sidebar";
 import FloatingCta from "@/components/FloatingCta";
+import ScrollToTop from "@/components/ScrollToTop";
 import { ConversationProvider } from "@/components/ConversationModal";
 import { ClientsProvider } from "@/components/ClientsModal";
 import { site } from "@/lib/site";
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </main>
             </div>
             <FloatingCta />
+            <ScrollToTop />
           </ClientsProvider>
         </ConversationProvider>
         <script
