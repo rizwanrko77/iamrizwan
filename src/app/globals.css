@@ -515,10 +515,6 @@ button.text-link {
   color: var(--ink-soft);
 }
 
-.home__spots {
-  margin-top: 1.5rem;
-}
-
 /* ── Spots open ("2 of 3 spots open") ────────── */
 
 .spots {
@@ -1432,10 +1428,6 @@ textarea.form__input {
 
 .home .actions {
   animation: rise-in 0.6s var(--ease) 1.4s both;
-}
-
-.home__spots {
-  animation: fade-in 0.6s var(--ease) 1.6s both;
 }
 
 .button__arrow {

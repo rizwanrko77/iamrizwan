@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { StartConversationButton } from "@/components/ConversationModal";
-import SpotsOpen from "@/components/SpotsOpen";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -26,7 +25,6 @@ export default function Home() {
           How I help startups →
         </Link>
       </div>
-      <SpotsOpen className="home__spots" />
     </div>
   );
 }
