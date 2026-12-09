@@ -47,8 +47,9 @@ export const clients: Client[] = [
     website: 'https://schoolites.com',
     status: 'active',
     work: 'Building their sales team: the strategy, hiring and training the reps, and the playbook to run it.',
-    quote:
-      'Rizwan built us a zero-liability outbound channel and our pre-sales team from scratch, along with the tools. The whole process is repeatable, so we can follow the same steps to scale as we grow.',
+    // Hidden until the case study is published. To show it again, restore:
+    // quote:
+    //   'Rizwan built us a zero-liability outbound channel and our pre-sales team from scratch, along with the tools. The whole process is repeatable, so we can follow the same steps to scale as we grow.',
     contact: {
       name: 'Arshan Ali',
       role: 'CEO',
