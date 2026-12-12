@@ -277,8 +277,9 @@ a {
   transition: transform 0.25s var(--ease);
 }
 
-.nav-list a:hover {
-  color: var(--ink);
+.nav-list a:hover,
+.nav-list a:focus-visible {
+  color: var(--accent-ink);
 }
 
 
