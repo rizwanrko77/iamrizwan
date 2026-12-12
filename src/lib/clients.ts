@@ -67,7 +67,7 @@ export const clients: Client[] = [
     features: ['Custom Software', 'Cloud', 'AI/ML', 'Mobile Apps'],
     website: 'https://privolabs.com',
     status: 'active',
-    work: 'Building their sales team: the strategy, hiring and training the reps, and the playbook to run it.',
+    work: 'Building their AI automation engine for lead and sales generation.',
     contact: {
       name: 'the PrivoLabs team',
       emailParts: { user: 'hello', domain: ['privolabs', 'com'] },
